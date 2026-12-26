@@ -17,7 +17,7 @@ turn it back on, everything returns: position, resolution, refresh rate, scale, 
   <img src="docs/images/technical-info.png" width="32%" alt="Technical information about three monitors side by side" />
 </p>
 
-https://github.com/user-attachments/assets/7ac36ffc-54cb-47c1-a86f-44fe7b7d9356
+https://github.com/user-attachments/assets/4ef4f3aa-1e37-4f6e-9967-bffcf1ef310c
 
 ## Features
 
