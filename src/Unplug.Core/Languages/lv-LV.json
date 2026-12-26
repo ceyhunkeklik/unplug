@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Ja Windows pamostoties ieslēdz monitorus, kurus bijāt izslēdzis, tie atkal tiek izslēgti.",
   "settings.language": "Valoda",
   "settings.followWindows": "Tāda pati kā Windows ({0})",
+  "settings.support": "Atbalstīt projektu",
   "tray.busy": "notiek maiņa…",
   "tray.off": "izslēgti monitori: {0}",
   "tray.open": "Atvērt Unplug",

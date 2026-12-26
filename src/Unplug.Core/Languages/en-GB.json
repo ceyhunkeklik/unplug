@@ -64,6 +64,7 @@
   "settings.keepOffHint": "If Windows turns on monitors you had turned off when it wakes up, they are turned off again.",
   "settings.language": "Language",
   "settings.followWindows": "Same as Windows ({0})",
+  "settings.support": "Support the project",
   "tray.busy": "changing…",
   "tray.off": "monitors off: {0}",
   "tray.open": "Open Unplug",

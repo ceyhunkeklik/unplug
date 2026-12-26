@@ -64,6 +64,7 @@
   "settings.keepOffHint": "절전 모드에서 깨어날 때 Windows가 꺼 둔 모니터를 켜면 다시 꺼집니다.",
   "settings.language": "언어",
   "settings.followWindows": "Windows와 동일({0})",
+  "settings.support": "프로젝트 후원",
   "tray.busy": "변경하는 중…",
   "tray.off": "꺼진 모니터: {0}",
   "tray.open": "Unplug 열기",

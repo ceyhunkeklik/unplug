@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Если при пробуждении Windows включит отключенные вами мониторы, они снова отключатся.",
   "settings.language": "Язык",
   "settings.followWindows": "Как в Windows ({0})",
+  "settings.support": "Поддержать проект",
   "tray.busy": "изменение…",
   "tray.off": "отключено мониторов: {0}",
   "tray.open": "Открыть Unplug",

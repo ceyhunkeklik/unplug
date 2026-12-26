@@ -64,6 +64,7 @@
   "settings.keepOffHint": "אם בעת ההתעוררות Windows מפעיל צגים שכיבית, הם מכובים שוב.",
   "settings.language": "שפה",
   "settings.followWindows": "כמו ב-Windows ({0})",
+  "settings.support": "תמיכה בפרויקט",
   "tray.busy": "משנה…",
   "tray.off": "צגים כבויים: {0}",
   "tray.open": "פתח את Unplug",

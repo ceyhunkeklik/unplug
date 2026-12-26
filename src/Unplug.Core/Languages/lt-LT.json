@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Jei pabudusi „Windows“ įjungia monitorius, kuriuos buvote išjungę, jie vėl išjungiami.",
   "settings.language": "Kalba",
   "settings.followWindows": "Tokia pati kaip „Windows“ ({0})",
+  "settings.support": "Paremti projektą",
   "tray.busy": "keičiama…",
   "tray.off": "išjungta monitorių: {0}",
   "tray.open": "Atidaryti „Unplug“",

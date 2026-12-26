@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Nếu khi thức dậy Windows bật những màn hình bạn đã tắt, chúng sẽ được tắt lại.",
   "settings.language": "Ngôn ngữ",
   "settings.followWindows": "Giống Windows ({0})",
+  "settings.support": "Ủng hộ dự án",
   "tray.busy": "đang thay đổi…",
   "tray.off": "số màn hình đang tắt: {0}",
   "tray.open": "Mở Unplug",

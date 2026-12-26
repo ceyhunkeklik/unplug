@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Si Windows active à la sortie de veille des moniteurs que vous aviez désactivés, ils sont de nouveau désactivés.",
   "settings.language": "Langue",
   "settings.followWindows": "Identique à Windows ({0})",
+  "settings.support": "Soutenir le projet",
   "tray.busy": "modification…",
   "tray.off": "moniteurs désactivés : {0}",
   "tray.open": "Ouvrir Unplug",

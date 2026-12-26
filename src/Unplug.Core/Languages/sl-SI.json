@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Če Windows ob prebujanju vklopi monitorje, ki ste jih izklopili, se znova izklopijo.",
   "settings.language": "Jezik",
   "settings.followWindows": "Enako kot Windows ({0})",
+  "settings.support": "Podprite projekt",
   "tray.busy": "spreminjanje …",
   "tray.off": "izklopljeni monitorji: {0}",
   "tray.open": "Odpri Unplug",

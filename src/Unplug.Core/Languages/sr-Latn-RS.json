@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Ako Windows pri buđenju uključi monitore koje ste isključili, ponovo se isključuju.",
   "settings.language": "Jezik",
   "settings.followWindows": "Isto kao Windows ({0})",
+  "settings.support": "Podrži projekat",
   "tray.busy": "menja se…",
   "tray.off": "isključeni monitori: {0}",
   "tray.open": "Otvori Unplug",

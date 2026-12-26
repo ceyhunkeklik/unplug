@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Hvis Windows ved oppvåkning slår på skjermer du hadde slått av, slås de av igjen.",
   "settings.language": "Språk",
   "settings.followWindows": "Samme som Windows ({0})",
+  "settings.support": "Støtt prosjektet",
   "tray.busy": "endrer…",
   "tray.off": "skjermer av: {0}",
   "tray.open": "Åpne Unplug",

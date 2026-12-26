@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Ha a Windows ébredéskor bekapcsolja az Ön által kikapcsolt monitorokat, azok újra kikapcsolnak.",
   "settings.language": "Nyelv",
   "settings.followWindows": "Megegyezik a Windowséval ({0})",
+  "settings.support": "A projekt támogatása",
   "tray.busy": "módosítás…",
   "tray.off": "kikapcsolt monitorok: {0}",
   "tray.open": "Az Unplug megnyitása",

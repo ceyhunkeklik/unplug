@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Jos Windows ottaa herätessään käyttöön näyttöjä, jotka olit poistanut käytöstä, ne poistetaan taas käytöstä.",
   "settings.language": "Kieli",
   "settings.followWindows": "Sama kuin Windowsissa ({0})",
+  "settings.support": "Tue projektia",
   "tray.busy": "muutetaan…",
   "tray.off": "näyttöjä pois käytöstä: {0}",
   "tray.open": "Avaa Unplug",

@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Hvis Windows ved vækning slår skærme til, som du havde slået fra, slås de fra igen.",
   "settings.language": "Sprog",
   "settings.followWindows": "Samme som Windows ({0})",
+  "settings.support": "Støt projektet",
   "tray.busy": "ændrer…",
   "tray.off": "skærme slået fra: {0}",
   "tray.open": "Åbn Unplug",

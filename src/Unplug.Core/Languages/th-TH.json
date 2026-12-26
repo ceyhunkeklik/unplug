@@ -64,6 +64,7 @@
   "settings.keepOffHint": "หาก Windows เปิดจอภาพที่คุณปิดไว้เมื่อกลับสู่การทำงาน จอภาพเหล่านั้นจะถูกปิดอีกครั้ง",
   "settings.language": "ภาษา",
   "settings.followWindows": "เหมือนกับ Windows ({0})",
+  "settings.support": "สนับสนุนโครงการ",
   "tray.busy": "กำลังเปลี่ยน…",
   "tray.off": "จอภาพที่ปิดอยู่: {0}",
   "tray.open": "เปิด Unplug",

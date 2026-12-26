@@ -3,7 +3,8 @@
 _Last updated: 2026-12-26_
 
 Unplug does not collect, send or share any data. It makes no network connections: no telemetry, no analytics, no
-crash reports, no update check. It has no accounts and shows no ads.
+crash reports, no update check. It has no accounts and shows no ads. The links in Settings open in your
+browser, and only when you click them.
 
 ## What Unplug keeps on your PC
 

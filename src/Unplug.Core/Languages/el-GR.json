@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Αν, κατά την αφύπνιση, τα Windows ενεργοποιήσουν οθόνες που είχατε απενεργοποιήσει, αυτές απενεργοποιούνται ξανά.",
   "settings.language": "Γλώσσα",
   "settings.followWindows": "Ίδια με τα Windows ({0})",
+  "settings.support": "Υποστήριξη του έργου",
   "tray.busy": "γίνεται αλλαγή…",
   "tray.off": "ανενεργές οθόνες: {0}",
   "tray.open": "Άνοιγμα του Unplug",

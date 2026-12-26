@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Se, ao retomar, o Windows ligar monitores que tinha desligado, estes são desligados novamente.",
   "settings.language": "Idioma",
   "settings.followWindows": "Igual ao Windows ({0})",
+  "settings.support": "Apoiar o projeto",
   "tray.busy": "a alterar…",
   "tray.off": "monitores desligados: {0}",
   "tray.open": "Abrir o Unplug",

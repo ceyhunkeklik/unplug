@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Si en reactivar-se el Windows activa monitors que havíeu desactivat, es tornen a desactivar.",
   "settings.language": "Idioma",
   "settings.followWindows": "Igual que el Windows ({0})",
+  "settings.support": "Dona suport al projecte",
   "tray.busy": "s’està canviant…",
   "tray.off": "monitors desactivats: {0}",
   "tray.open": "Obre l'Unplug",

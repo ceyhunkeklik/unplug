@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Jeśli po wybudzeniu system Windows włączy wyłączone przez Ciebie monitory, zostaną one ponownie wyłączone.",
   "settings.language": "Język",
   "settings.followWindows": "Taki jak w systemie Windows ({0})",
+  "settings.support": "Wesprzyj projekt",
   "tray.busy": "zmienianie…",
   "tray.off": "wyłączone monitory: {0}",
   "tray.open": "Otwórz Unplug",

@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Якщо під час пробудження Windows увімкне вимкнені вами монітори, їх буде знову вимкнено.",
   "settings.language": "Мова",
   "settings.followWindows": "Як у Windows ({0})",
+  "settings.support": "Підтримати проєкт",
   "tray.busy": "змінення…",
   "tray.off": "вимкнено моніторів: {0}",
   "tray.open": "Відкрити Unplug",

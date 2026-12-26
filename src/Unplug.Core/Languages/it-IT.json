@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Se alla riattivazione Windows attiva monitor che avevi disattivato, vengono disattivati di nuovo.",
   "settings.language": "Lingua",
   "settings.followWindows": "Come Windows ({0})",
+  "settings.support": "Sostieni il progetto",
   "tray.busy": "modifica in corso…",
   "tray.off": "monitor disattivati: {0}",
   "tray.open": "Apri Unplug",

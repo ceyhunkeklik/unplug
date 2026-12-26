@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Ak Windows po prebudení zapne monitory, ktoré ste vypli, znova sa vypnú.",
   "settings.language": "Jazyk",
   "settings.followWindows": "Rovnaký ako Windows ({0})",
+  "settings.support": "Podporiť projekt",
   "tray.busy": "prebieha zmena…",
   "tray.off": "vypnuté monitory: {0}",
   "tray.open": "Otvoriť Unplug",

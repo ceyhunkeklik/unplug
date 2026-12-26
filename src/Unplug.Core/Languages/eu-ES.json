@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Esnatzean Windows-ek zuk desaktibatutako monitoreak aktibatzen baditu, berriro desaktibatzen dira.",
   "settings.language": "Hizkuntza",
   "settings.followWindows": "Windows-en berdina ({0})",
+  "settings.support": "Lagundu proiektuari",
   "tray.busy": "aldatzen…",
   "tray.off": "desaktibatutako monitoreak: {0}",
   "tray.open": "Ireki Unplug",

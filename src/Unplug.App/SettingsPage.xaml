@@ -44,7 +44,13 @@
                         <ComboBox x:Name="Languages" MinWidth="280" AutomationProperties.Name="{local:T Key=settings.language}" SelectionChanged="Language_SelectionChanged" />
                     </local:Pair>
                 </Border>
-                <TextBlock x:Name="About" Style="{StaticResource Secondary}" Margin="0,16,0,0" />
+                <local:Pair Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock x:Name="About" Style="{StaticResource Secondary}" VerticalAlignment="Center" />
+                        <HyperlinkButton Content="GitHub" NavigateUri="https://github.com/ceyhunkeklik/unplug" />
+                    </StackPanel>
+                    <HyperlinkButton Content="{local:T Key=settings.support}" NavigateUri="https://github.com/sponsors/ceyhunkeklik" />
+                </local:Pair>
             </StackPanel>
         </Grid>
     </ScrollViewer>

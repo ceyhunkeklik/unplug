@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Dacă, la reactivare, Windows activează monitoare pe care le-ați dezactivat, acestea sunt dezactivate din nou.",
   "settings.language": "Limbă",
   "settings.followWindows": "La fel ca Windows ({0})",
+  "settings.support": "Susține proiectul",
   "tray.busy": "se modifică…",
   "tray.off": "monitoare dezactivate: {0}",
   "tray.open": "Deschideți Unplug",

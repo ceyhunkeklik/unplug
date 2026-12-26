@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Si al reanudar Windows activa monitores que habías desactivado, se vuelven a desactivar.",
   "settings.language": "Idioma",
   "settings.followWindows": "Igual que Windows ({0})",
+  "settings.support": "Apoyar el proyecto",
   "tray.busy": "cambiando…",
   "tray.off": "monitores desactivados: {0}",
   "tray.open": "Abrir Unplug",

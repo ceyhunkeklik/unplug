@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Kui Windows lülitab ärgates sisse kuvarid, mille olite välja lülitanud, lülitatakse need uuesti välja.",
   "settings.language": "Keel",
   "settings.followWindows": "Sama mis Windowsis ({0})",
+  "settings.support": "Toeta projekti",
   "tray.busy": "muutmine…",
   "tray.off": "väljalülitatud kuvareid: {0}",
   "tray.open": "Ava Unplug",

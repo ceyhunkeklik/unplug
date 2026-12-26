@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Schaltet Windows beim Aufwachen Monitore ein, die Sie ausgeschaltet hatten, werden sie wieder ausgeschaltet.",
   "settings.language": "Sprache",
   "settings.followWindows": "Wie Windows ({0})",
+  "settings.support": "Projekt unterstützen",
   "tray.busy": "wird geändert…",
   "tray.off": "ausgeschaltete Monitore: {0}",
   "tray.open": "Unplug öffnen",

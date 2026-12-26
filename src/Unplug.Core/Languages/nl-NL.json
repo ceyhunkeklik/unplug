@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Als Windows bij het ontwaken monitoren inschakelt die je had uitgeschakeld, worden ze weer uitgeschakeld.",
   "settings.language": "Taal",
   "settings.followWindows": "Hetzelfde als Windows ({0})",
+  "settings.support": "Steun het project",
   "tray.busy": "wordt gewijzigd…",
   "tray.off": "monitoren uit: {0}",
   "tray.open": "Unplug openen",

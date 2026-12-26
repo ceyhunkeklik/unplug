@@ -64,6 +64,7 @@
   "settings.keepOffHint": "スリープ解除時に、オフにしておいたモニターを Windows がオンにした場合は、もう一度オフにします。",
   "settings.language": "言語",
   "settings.followWindows": "Windows と同じ ({0})",
+  "settings.support": "プロジェクトを支援",
   "tray.busy": "変更中…",
   "tray.off": "オフのモニター: {0}",
   "tray.open": "Unplug を開く",

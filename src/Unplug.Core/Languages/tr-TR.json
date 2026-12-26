@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Windows uyanırken kapattığın monitörleri açarsa yeniden kapatılır.",
   "settings.language": "Dil",
   "settings.followWindows": "Windows ile aynı ({0})",
+  "settings.support": "Projeye destek ol",
   "tray.busy": "değiştiriliyor…",
   "tray.off": "{0} monitör kapalı",
   "tray.open": "Unplug'ı aç",

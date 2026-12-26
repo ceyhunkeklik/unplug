@@ -64,6 +64,7 @@
   "settings.keepOffHint": "如果 Windows 在唤醒时打开了你已关闭的监视器，它们将再次关闭。",
   "settings.language": "语言",
   "settings.followWindows": "与 Windows 相同({0})",
+  "settings.support": "支持本项目",
   "tray.busy": "正在更改…",
   "tray.off": "已关闭的监视器: {0}",
   "tray.open": "打开 Unplug",

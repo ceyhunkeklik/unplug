@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Om Windows vid uppvakning slår på bildskärmar som du har stängt av, stängs de av igen.",
   "settings.language": "Språk",
   "settings.followWindows": "Samma som Windows ({0})",
+  "settings.support": "Stöd projektet",
   "tray.busy": "ändrar…",
   "tray.off": "avstängda bildskärmar: {0}",
   "tray.open": "Öppna Unplug",

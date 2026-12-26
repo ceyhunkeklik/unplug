@@ -64,6 +64,7 @@
   "settings.keepOffHint": "إذا شغّل Windows عند التنبيه شاشات كنت قد أوقفت تشغيلها، فسيتم إيقاف تشغيلها مجددًا.",
   "settings.language": "اللغة",
   "settings.followWindows": "مثل Windows ({0})",
+  "settings.support": "دعم المشروع",
   "tray.busy": "جارٍ التغيير…",
   "tray.off": "الشاشات المتوقفة: {0}",
   "tray.open": "فتح Unplug",

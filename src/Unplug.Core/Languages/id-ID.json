@@ -64,6 +64,7 @@
   "settings.keepOffHint": "Jika saat bangun Windows mengaktifkan monitor yang telah Anda nonaktifkan, monitor itu dinonaktifkan lagi.",
   "settings.language": "Bahasa",
   "settings.followWindows": "Sama dengan Windows ({0})",
+  "settings.support": "Dukung proyek ini",
   "tray.busy": "mengubah…",
   "tray.off": "monitor nonaktif: {0}",
   "tray.open": "Buka Unplug",
