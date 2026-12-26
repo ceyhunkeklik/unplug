@@ -56,6 +56,23 @@ public class ControllerTests : IDisposable
     }
 
     [Fact]
+    public void Suggested_preset_name_follows_the_language()
+    {
+        var c = Make();
+        void Language(string tag) => c.Run(new Command { Cmd = Cmd.SetSettings, Settings = new Settings { Language = tag } });
+        void Save(string name) => c.Run(new Command { Cmd = Cmd.SavePreset, Preset = new Preset { Id = "a", Name = name, On = ["mon500"] } });
+        Language("tr-TR");
+        Save(Loc.T("preset.gameMode"));
+        Assert.Equal("Oyun Modu", c.State.Presets[0].Name);
+        Language("en-US");
+        Assert.Equal("Game mode", c.State.Presets[0].Name);
+        Save("Oyun");
+        Language("de-DE");
+        Assert.Equal("Oyun", c.State.Presets[0].Name);
+        Language("en-US");
+    }
+
+    [Fact]
     public void Last_monitor_gives_an_error_and_stays_on()
     {
         var c = Make();

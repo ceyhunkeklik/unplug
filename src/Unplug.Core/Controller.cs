@@ -5,6 +5,8 @@ namespace Unplug;
 /// </summary>
 public sealed class Controller
 {
+    const string SuggestedName = "preset.gameMode";
+
     readonly Engine _engine;
     readonly WindowKeeper _keeper;
     readonly string _configPath;
@@ -79,7 +81,8 @@ public sealed class Controller
 
     void SavePreset(Preset p, Hotkey? keys)
     {
-        p.Name = p.Name.Trim();
+        // The suggested name is stored as empty, so it follows the language until the user picks another one.
+        p.Name = p.Name.Trim() == Loc.T(SuggestedName) ? "" : p.Name.Trim();
         if (p.Id == "") p.Id = Guid.NewGuid().ToString("N")[..8];
         int i = _config.Presets.FindIndex(x => x.Id == p.Id);
         if (i >= 0) _config.Presets[i] = p; else _config.Presets.Add(p);
@@ -197,7 +200,7 @@ public sealed class Controller
             Monitors = [.. monitors.Select(Describe).OrderBy(m => m.Number)],
             Presets = [.. _config.Presets.Select(p => new PresetInfo
             {
-                Id = p.Id, Name = p.Name, On = p.On, Active = on.SetEquals(p.On.Where(known.Contains)), Hotkey = Info(HotkeyActions.Preset(p.Id)),
+                Id = p.Id, Name = p.Name == "" ? Loc.T(SuggestedName) : p.Name, On = p.On, Active = on.SetEquals(p.On.Where(known.Contains)), Hotkey = Info(HotkeyActions.Preset(p.Id)),
             })],
             Settings = _config.Settings,
             AllOnHotkey = Info(HotkeyActions.AllOn),
