@@ -16,6 +16,7 @@ public sealed partial class SettingsPage : StatePage
     {
         InitializeComponent();
         About.Text = $"Unplug {Updater.CurrentVersion}";
+        if (StorePackage.IsCurrent) UpdatesCard.Visibility = Visibility.Collapsed;
         Loaded += (_, _) => { App.Updater.Changed += ShowUpdate; ShowUpdate(); };
         Unloaded += (_, _) => App.Updater.Changed -= ShowUpdate;
         var windows = Loc.Match("");
@@ -32,7 +33,8 @@ public sealed partial class SettingsPage : StatePage
     protected override void Show(AppState s)
     {
         _updating = true;
-        using (var run = Registry.CurrentUser.OpenSubKey(RunKey)) Startup.IsOn = run?.GetValue(RunName) is not null;
+        if (StorePackage.IsCurrent) _ = ShowStartupTaskAsync();
+        else using (var run = Registry.CurrentUser.OpenSubKey(RunKey)) Startup.IsOn = run?.GetValue(RunName) is not null;
         KeepWindows.IsOn = s.Settings.RestoreWindows;
         KeepOff.IsOn = s.Settings.KeepOffAfterSleep;
         Updates.IsOn = s.Settings.CheckForUpdates;
@@ -49,9 +51,25 @@ public sealed partial class SettingsPage : StatePage
 
     async void CheckNow_Click(object sender, RoutedEventArgs e) => await App.Updater.CheckAsync();
 
-    void Startup_Toggled(object sender, RoutedEventArgs e)
+    async Task ShowStartupTaskAsync()
+    {
+        bool on = await StorePackage.StartsWithWindowsAsync();
+        // The page may be filling itself in again by now, so the flag goes back to what it was.
+        (bool before, _updating) = (_updating, true);
+        Startup.IsOn = on;
+        _updating = before;
+    }
+
+    async void Startup_Toggled(object sender, RoutedEventArgs e)
     {
         if (_updating) return;
+        if (StorePackage.IsCurrent)
+        {
+            await StorePackage.StartWithWindowsAsync(Startup.IsOn);
+            // Windows can refuse, so the switch shows what really happened.
+            await ShowStartupTaskAsync();
+            return;
+        }
         using var run = Registry.CurrentUser.CreateSubKey(RunKey);
         if (Startup.IsOn) run.SetValue(RunName, $"\"{Path.Combine(AppContext.BaseDirectory, "Unplug.Tray.exe")}\"");
         else run.DeleteValue(RunName, false);

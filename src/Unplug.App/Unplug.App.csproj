@@ -31,4 +31,9 @@
     <ProjectReference Include="../Unplug.Core/Unplug.Core.csproj" />
     <Content Include="../../assets/app.ico" Link="app.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- The Microsoft Store package, see installer/New-StorePackage.ps1. The background program shares the window's .NET. -->
+  <ItemGroup Condition="'$(TrayDir)' != ''">
+    <Content Include="$(TrayDir)Unplug.Tray.exe;$(TrayDir)Unplug.Tray.dll;$(TrayDir)Unplug.Tray.deps.json;$(TrayDir)Unplug.Tray.runtimeconfig.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../LICENSE;../../THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

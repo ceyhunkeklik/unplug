@@ -1,0 +1,76 @@
+name: Store package
+
+# Builds the unsigned Microsoft Store packages. Run it by hand and upload the .msixbundle from the artifact to Partner
+# Center (docs/store.md). It also runs for changes to the packaging, so that the package keeps building.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &paths
+      - .github/workflows/store.yml
+      - installer/*StorePackage.ps1
+      - src/**
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Build the packages
+        shell: pwsh
+        run: ./installer/New-StorePackage.ps1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unplug-store
+          path: dist/*
+          if-no-files-found: error
+
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: x64, os: windows-latest }
+          - { platform: ARM64, os: windows-11-arm }
+    name: test ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: unplug-store
+          path: dist
+
+      - name: Register, start and remove
+        shell: pwsh
+        run: ./installer/Test-StorePackage.ps1 -Platform ${{ matrix.platform }} -Screenshot store-${{ matrix.platform }}.png
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshot-${{ matrix.platform }}
+          path: store-*.png
+          if-no-files-found: ignore

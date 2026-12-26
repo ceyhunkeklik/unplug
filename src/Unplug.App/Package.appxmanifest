@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Used only for the Microsoft Store package, see installer/New-StorePackage.ps1 and docs/store.md. Identity and
+  PublisherDisplayName are the values Partner Center shows for the app. They are public: every package contains them.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <Identity Name="49092CeyhunKEKLK.Unplug-DisplayManager" Publisher="CN=3C8FC390-6755-447A-9BA2-8270846A596C" Version="1.0.0.0" />
+
+  <Properties>
+    <DisplayName>Unplug - Display Manager</DisplayName>
+    <PublisherDisplayName>Ceyhun Keklik</PublisherDisplayName>
+    <Logo>Assets\Package\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <!-- The languages in src/Unplug.Core/Languages. The first one is the default. -->
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="ar-SA" />
+    <Resource Language="bg-BG" />
+    <Resource Language="ca-ES" />
+    <Resource Language="cs-CZ" />
+    <Resource Language="da-DK" />
+    <Resource Language="de-DE" />
+    <Resource Language="el-GR" />
+    <Resource Language="en-GB" />
+    <Resource Language="es-ES" />
+    <Resource Language="es-MX" />
+    <Resource Language="et-EE" />
+    <Resource Language="eu-ES" />
+    <Resource Language="fi-FI" />
+    <Resource Language="fr-CA" />
+    <Resource Language="fr-FR" />
+    <Resource Language="gl-ES" />
+    <Resource Language="he-IL" />
+    <Resource Language="hr-HR" />
+    <Resource Language="hu-HU" />
+    <Resource Language="id-ID" />
+    <Resource Language="it-IT" />
+    <Resource Language="ja-JP" />
+    <Resource Language="ko-KR" />
+    <Resource Language="lt-LT" />
+    <Resource Language="lv-LV" />
+    <Resource Language="nb-NO" />
+    <Resource Language="nl-NL" />
+    <Resource Language="pl-PL" />
+    <Resource Language="pt-BR" />
+    <Resource Language="pt-PT" />
+    <Resource Language="ro-RO" />
+    <Resource Language="ru-RU" />
+    <Resource Language="sk-SK" />
+    <Resource Language="sl-SI" />
+    <Resource Language="sr-Latn-RS" />
+    <Resource Language="sv-SE" />
+    <Resource Language="th-TH" />
+    <Resource Language="tr-TR" />
+    <Resource Language="uk-UA" />
+    <Resource Language="vi-VN" />
+    <Resource Language="zh-CN" />
+    <Resource Language="zh-TW" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Unplug" Executable="Unplug.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Unplug - Display Manager"
+        Description="Turn off the monitors you don't need, and get them back exactly as they were."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Package\Square150x150Logo.png"
+        Square44x44Logo="Assets\Package\Square44x44Logo.png" />
+      <Extensions>
+        <!-- "Start with Windows" in Settings. A package cannot add itself to the registry's Run key. -->
+        <desktop:Extension Category="windows.startupTask" Executable="Unplug.Tray.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="UnplugTray" Enabled="false" DisplayName="Unplug - Display Manager" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

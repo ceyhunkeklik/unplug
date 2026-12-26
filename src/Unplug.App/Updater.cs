@@ -51,10 +51,10 @@ public sealed class Updater
         _ => "",
     };
 
-    /// <summary>Checks once per start, unless the user turned that off.</summary>
+    /// <summary>Checks once per start, unless the user turned that off. The Microsoft Store updates its own copy.</summary>
     public void CheckAtStart(bool allowed)
     {
-        if (_started) return;
+        if (_started || StorePackage.IsCurrent) return;
         _started = true;
         if (allowed) _ = CheckAsync();
     }
