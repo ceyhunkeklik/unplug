@@ -17,6 +17,8 @@ turn it back on, everything returns: position, resolution, refresh rate, scale, 
   <img src="docs/images/technical-info.png" width="32%" alt="Technical information about three monitors side by side" />
 </p>
 
+https://github.com/user-attachments/assets/7ac36ffc-54cb-47c1-a86f-44fe7b7d9356
+
 ## Features
 
 - **Click a monitor to turn it off.** The map shows your monitors the way they are arranged on your desk.
