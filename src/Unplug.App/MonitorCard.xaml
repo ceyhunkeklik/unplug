@@ -1,0 +1,33 @@
+<UserControl x:Class="Unplug.App.MonitorCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Unplug.App">
+    <Expander x:Name="Card" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <Expander.Header>
+            <Grid Padding="0,12" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="Number" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" MinWidth="16" TextAlignment="Center" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="Title" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="Summary" Style="{StaticResource Secondary}" />
+                </StackPanel>
+                <ToggleSwitch x:Name="Switch" Grid.Column="2" OnContent="{local:T Key=state.on}" OffContent="{local:T Key=state.off}" MinWidth="0" Toggled="Switch_Toggled" />
+            </Grid>
+        </Expander.Header>
+        <StackPanel Spacing="16">
+            <Grid x:Name="Details" ColumnSpacing="24" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+            </Grid>
+            <TextBox x:Name="Label" Header="{local:T Key=monitor.displayName}" MaxWidth="320" MaxLength="40" HorizontalAlignment="Left" Width="320"
+                     LostFocus="Label_LostFocus" KeyDown="Label_KeyDown" />
+        </StackPanel>
+    </Expander>
+</UserControl>

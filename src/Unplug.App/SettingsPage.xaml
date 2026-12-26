@@ -1,0 +1,51 @@
+<local:StatePage x:Class="Unplug.App.SettingsPage"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:local="using:Unplug.App">
+    <ScrollViewer>
+        <!-- See PageBody in App.xaml. -->
+        <Grid>
+            <StackPanel Style="{StaticResource PageBody}">
+                <TextBlock Text="{local:T Key=nav.settings}" Style="{StaticResource PageTitle}" Margin="0,0,0,12" />
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{local:T Key=settings.startup}" TextWrapping="Wrap" />
+                            <TextBlock Text="{local:T Key=settings.startupHint}" Style="{StaticResource Secondary}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="Startup" Grid.Column="1" OnContent="{local:T Key=state.on}" OffContent="{local:T Key=state.off}" MinWidth="0" Toggled="Startup_Toggled" AutomationProperties.Name="{local:T Key=settings.startup}" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{local:T Key=settings.windows}" TextWrapping="Wrap" />
+                            <TextBlock Text="{local:T Key=settings.windowsHint}" Style="{StaticResource Secondary}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="KeepWindows" Grid.Column="1" OnContent="{local:T Key=state.on}" OffContent="{local:T Key=state.off}" MinWidth="0" Toggled="Setting_Toggled" AutomationProperties.Name="{local:T Key=settings.windows}" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{local:T Key=settings.keepOff}" TextWrapping="Wrap" />
+                            <TextBlock Text="{local:T Key=settings.keepOffHint}" Style="{StaticResource Secondary}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="KeepOff" Grid.Column="1" OnContent="{local:T Key=state.on}" OffContent="{local:T Key=state.off}" MinWidth="0" Toggled="Setting_Toggled" AutomationProperties.Name="{local:T Key=settings.keepOff}" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <!-- As wide as the longest language name needs. -->
+                    <local:Pair FarEnd="True">
+                        <TextBlock Text="{local:T Key=settings.language}" VerticalAlignment="Center" />
+                        <ComboBox x:Name="Languages" MinWidth="280" AutomationProperties.Name="{local:T Key=settings.language}" SelectionChanged="Language_SelectionChanged" />
+                    </local:Pair>
+                </Border>
+                <TextBlock x:Name="About" Style="{StaticResource Secondary}" Margin="0,16,0,0" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</local:StatePage>

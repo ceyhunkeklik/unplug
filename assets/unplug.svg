@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A monitor that is also a plug: two prongs on top, the stand as its cord. -->
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0078D4" />
+      <stop offset="1" stop-color="#0053A6" />
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#blue)" />
+  <g fill="none" stroke="#FFF" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M97 54v32M159 54v32" />
+    <rect x="58" y="86" width="140" height="80" rx="9" />
+    <path d="M128 166v35M96 203h64" />
+  </g>
+</svg>

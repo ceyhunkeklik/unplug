@@ -1,0 +1,45 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: x64, os: windows-latest }
+          - { platform: ARM64, os: windows-11-arm }
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet test -c Release -p:Platform=${{ matrix.platform }}
+
+      - name: Zip and installer
+        shell: pwsh
+        run: ./installer/New-Package.ps1 -Platform ${{ matrix.platform }}
+
+      - name: Install, start and uninstall
+        shell: pwsh
+        run: ./installer/Test-Package.ps1 -Platform ${{ matrix.platform }}

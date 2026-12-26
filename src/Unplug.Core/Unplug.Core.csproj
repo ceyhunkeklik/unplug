@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Unplug.Core</AssemblyName>
+    <RootNamespace>Unplug</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Languages/*.json" LogicalName="lang.%(Filename).json" WithCulture="false" />
+    <InternalsVisibleTo Include="Unplug.Core.Tests" />
+  </ItemGroup>
+</Project>

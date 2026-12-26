@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Unplug.App/Unplug.App.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
+    <Project Path="src/Unplug.Core/Unplug.Core.csproj" />
+    <Project Path="src/Unplug.Tray/Unplug.Tray.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Unplug.Core.Tests/Unplug.Core.Tests.csproj" />
+  </Folder>
+</Solution>

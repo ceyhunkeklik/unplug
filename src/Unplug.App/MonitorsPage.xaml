@@ -1,0 +1,28 @@
+<local:StatePage x:Class="Unplug.App.MonitorsPage"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:local="using:Unplug.App">
+    <ScrollViewer>
+        <!-- See PageBody in App.xaml. -->
+        <Grid>
+            <StackPanel Style="{StaticResource PageBody}">
+                <local:Pair FarEnd="True">
+                    <TextBlock Text="{local:T Key=nav.monitors}" Style="{StaticResource PageTitle}" />
+                    <Button x:Name="AllOn" Content="{local:T Key=action.allOn}" Click="AllOn_Click" />
+                </local:Pair>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0" Padding="24">
+                    <local:MonitorMap x:Name="Map" Height="280" />
+                </Border>
+                <Grid ColumnSpacing="8" Margin="4,4,4,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE946;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{local:T Key=map.hint}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </Grid>
+                <StackPanel x:Name="List" Spacing="4" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</local:StatePage>
