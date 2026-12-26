@@ -16,29 +16,27 @@ public struct PathInfo
     public int TargetAvailable; public uint TargetStatus;
     public uint Flags;
 
-    public const uint Active = 1, VirtualMode = 8;
+    public const uint Active = 1;
     public const int None = -1;
 
-    readonly bool Virtual => (Flags & VirtualMode) != 0;
-
-    // With virtual mode support, each 32-bit index field holds two 16-bit values.
+    // Queries ask for virtual mode information, and then each 32-bit index field holds two 16-bit values. That is true for
+    // every path, also for one without the virtual mode flag, as on a virtual machine.
     public int SourceMode
     {
-        readonly get => Virtual ? Idx16(SourceModeRaw >> 16) : Idx32(SourceModeRaw);
-        set => SourceModeRaw = Virtual ? (SourceModeRaw & 0xFFFF) | ((uint)value & 0xFFFF) << 16 : (uint)value;
+        readonly get => Idx16(SourceModeRaw >> 16);
+        set => SourceModeRaw = (SourceModeRaw & 0xFFFF) | ((uint)value & 0xFFFF) << 16;
     }
     public int TargetMode
     {
-        readonly get => Virtual ? Idx16(TargetModeRaw >> 16) : Idx32(TargetModeRaw);
-        set => TargetModeRaw = Virtual ? (TargetModeRaw & 0xFFFF) | ((uint)value & 0xFFFF) << 16 : (uint)value;
+        readonly get => Idx16(TargetModeRaw >> 16);
+        set => TargetModeRaw = (TargetModeRaw & 0xFFFF) | ((uint)value & 0xFFFF) << 16;
     }
     public int DesktopMode
     {
-        readonly get => Virtual ? Idx16(TargetModeRaw & 0xFFFF) : None;
-        set { if (Virtual) TargetModeRaw = (TargetModeRaw & 0xFFFF0000) | ((uint)value & 0xFFFF); }
+        readonly get => Idx16(TargetModeRaw & 0xFFFF);
+        set => TargetModeRaw = (TargetModeRaw & 0xFFFF0000) | ((uint)value & 0xFFFF);
     }
     static int Idx16(uint v) => (v & 0xFFFF) == 0xFFFF ? None : (int)(v & 0xFFFF);
-    static int Idx32(uint v) => v == 0xFFFFFFFF ? None : (int)v;
 }
 
 /// <summary>DISPLAYCONFIG_MODE_INFO (64 bytes). The union is kept whole; only source mode fields are named.</summary>

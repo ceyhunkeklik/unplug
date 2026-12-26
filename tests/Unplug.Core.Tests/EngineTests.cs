@@ -27,6 +27,22 @@ public class EngineTests : IDisposable
         Assert.Equal(64, Marshal.SizeOf<ModeInfo>());
     }
 
+    /// <summary>The numbers a virtual machine reports: no virtual mode flag, but still two values in each index field.</summary>
+    [Fact]
+    public void Reads_the_display_of_a_virtual_machine()
+    {
+        var api = Desk();
+        api.Now = new Topology
+        {
+            Paths = [new PathInfo { SourceAdapter = api.Gpu, SourceModeRaw = 0x0001FFFF, TargetAdapter = api.Gpu, TargetId = 500, TargetModeRaw = 0x0000FFFF, Flags = 1 }],
+            Modes = [new ModeInfo { Type = 2, Id = 500 }, new ModeInfo { Type = 1, Width = 1024, Height = 768 }],
+            AwareFlags = 0x28000,
+        };
+        var m = Assert.Single(Make(api).All());
+        Assert.Equal((1024u, 768u, 2u), (m.Source.Width, m.Source.Height, m.Signal.Type));
+        Assert.Equal(PathInfo.None, m.Path.DesktopMode);
+    }
+
     [Theory, InlineData(500), InlineData(501), InlineData(502), InlineData(503)]
     public void Off_and_restore_gives_back_everything(int id)
     {

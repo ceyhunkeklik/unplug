@@ -19,8 +19,13 @@ public sealed class Controller
         (_engine, _keeper, _configPath, _guard) = (engine, keeper, configPath, guard);
         _config = Config.Load(configPath);
         Loc.Use(_config.Settings.Language);
-        _engine.Reconcile();
-        State = BuildState(null);
+        try
+        {
+            _engine.Reconcile();
+            State = BuildState(null);
+        }
+        // Displays can be out of reach for a moment at sign-in. The next refresh fills in the rest.
+        catch (DisplayException e) { State = new AppState { Settings = _config.Settings, Error = e.Message }; }
     }
 
     public AppState State { get; private set; }

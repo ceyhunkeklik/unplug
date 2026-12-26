@@ -19,8 +19,12 @@ $folder = "$env:ProgramFiles\Unplug"
 
 function Invoke-Installer([string] $Action, [string] $Package) {
     $log = Join-Path $env:TEMP "unplug$Action.log"
-    $code = (Start-Process msiexec "/$Action `"$Package`" /qn /norestart /l*v `"$log`"" -Wait -PassThru).ExitCode
-    if ($code -ne 0) { Get-Content $log -Tail 60; throw "msiexec /$Action failed ($code)" }
+    $process = Start-Process msiexec "/$Action `"$Package`" /qn /norestart /l*v `"$log`"" -PassThru
+    # Not -Wait, which would also wait for the background program that the installer starts again after an update.
+    # Reading the handle keeps the exit code available.
+    $null = $process.Handle
+    if (-not $process.WaitForExit(180000)) { Get-Content $log -Tail 60; throw "msiexec /$Action did not finish" }
+    if ($process.ExitCode -ne 0) { Get-Content $log -Tail 60; throw "msiexec /$Action failed ($($process.ExitCode))" }
 }
 function Wait-Until([string] $What, [scriptblock] $Condition) {
     foreach ($i in 1..60) { if (& $Condition) { Write-Host "OK: $What"; return }; Start-Sleep -Milliseconds 500 }
@@ -33,10 +37,15 @@ Wait-Until 'the programs are installed' { (Test-Path "$folder\Unplug.exe") -and 
 Start-Process "$folder\Unplug.exe"
 Wait-Until 'the window is open' { (Get-Process Unplug -ErrorAction SilentlyContinue).MainWindowHandle -gt 0 }
 Wait-Until 'the background program is running' { Get-Process Unplug.Tray -ErrorAction SilentlyContinue }
-Start-Sleep 3
-if (-not (Get-Process Unplug -ErrorAction SilentlyContinue)) { throw 'The window closed by itself' }
-$files = (Get-ChildItem $folder -Recurse -File).Count
 $old = (Get-Process Unplug.Tray).Id
+Start-Sleep 5
+if (-not (Get-Process Unplug -ErrorAction SilentlyContinue)) { throw 'The window closed by itself' }
+if ((Get-Process Unplug.Tray -ErrorAction SilentlyContinue).Id -ne $old) {
+    Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2; StartTime = (Get-Date).AddMinutes(-2) } -ErrorAction SilentlyContinue | ForEach-Object Message
+    throw 'The background program ended by itself'
+}
+Write-Host 'OK: both programs stay open'
+$files = (Get-ChildItem $folder -Recurse -File).Count
 Invoke-Installer i $next
 Wait-Until 'the update started a new background program' { $p = Get-Process Unplug.Tray -ErrorAction SilentlyContinue; $p -and $p.Id -ne $old }
 if ((Get-ChildItem $folder -Recurse -File).Count -ne $files) { throw 'The update lost or added files' }

@@ -30,8 +30,8 @@ public sealed unsafe class WindowsDisplayApi : IDisplayApi
 
     static Topology Query(uint scope)
     {
-        // Ask with the fullest detail first; older Windows versions refuse the newer flags.
-        (uint Qdc, uint Sdc)[] levels = [(QdcVirtualMode | QdcVirtualRefresh, SdcVirtualMode | SdcVirtualRefresh), (QdcVirtualMode, SdcVirtualMode), (0, 0)];
+        // Ask with the fullest detail first; Windows 10 refuses the newer flag. PathInfo relies on the virtual mode one.
+        (uint Qdc, uint Sdc)[] levels = [(QdcVirtualMode | QdcVirtualRefresh, SdcVirtualMode | SdcVirtualRefresh), (QdcVirtualMode, SdcVirtualMode)];
         int rc = 0;
         foreach (var (qdc, sdc) in levels)
         {

@@ -7,7 +7,7 @@ sealed class FakeApi : IDisplayApi
     public Topology Now;
     public Dictionary<uint, Extras> Settings = [];
     public HashSet<uint> Unplugged = [];
-    public bool Refuse;
+    public bool Refuse, Unreachable;
     public Action? OnApply;
     uint[] _all;
 
@@ -33,7 +33,7 @@ sealed class FakeApi : IDisplayApi
         _all = [.. paths.Select(p => p.TargetId)];
     }
 
-    public Topology QueryActive() => Now;
+    public Topology QueryActive() => Unreachable ? throw new DisplayException("unreachable") : Now;
     public List<Target> ConnectedTargets() => [.. _all.Where(i => !Unplugged.Contains(i)).Select(i => new Target($"mon{i}", $"M{i}", Gpu, i))];
     public Dictionary<string, Luid> Adapters() => new() { ["gpu"] = Gpu };
     public (string, string) Identify(Luid a, uint id) => ($"mon{id}", $"M{id}");

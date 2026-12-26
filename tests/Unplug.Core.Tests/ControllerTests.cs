@@ -29,6 +29,18 @@ public class ControllerTests : IDisposable
     string[] Active() => [.. _api.Now.Paths.Select(p => $"mon{p.TargetId}").Order()];
 
     [Fact]
+    public void Starts_even_when_Windows_cannot_list_the_displays_yet()
+    {
+        _api.Unreachable = true;
+        var c = Make();
+        Assert.Equal("unreachable", c.State.Error);
+        _api.Unreachable = false;
+        c.Refresh();
+        Assert.NotEmpty(c.State.Monitors);
+        Assert.Null(c.State.Error);
+    }
+
+    [Fact]
     public void Numbers_follow_the_desk_and_do_not_shift()
     {
         var c = Make();
