@@ -33,6 +33,8 @@ sealed unsafe class TrayIcon
         }
         // A hidden top-level window: message-only windows do not receive display and power broadcasts.
         _window = CreateWindowExW(0x80, "UnplugTray", "Unplug", 0x80000000, 0, 0, 0, 0, 0, 0, instance, 0);
+        // The installer starts this program again after an update. 11: not after a crash, a hang or a restart of Windows.
+        RegisterApplicationRestart(null, 11);
         ShowIcon(NimAdd);
         _worker.Changed += () => PostMessageW(_window, StateMessage, 0, 0);
         _worker.PauseHotkeys += on => PostMessageW(_window, PauseMessage, on ? 1u : 0u, 0);

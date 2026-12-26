@@ -38,6 +38,21 @@
                     </Grid>
                 </Border>
                 <Border Style="{StaticResource Card}">
+                    <Grid ColumnSpacing="16" RowSpacing="8">
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{local:T Key=settings.updates}" TextWrapping="Wrap" />
+                            <TextBlock Text="{local:T Key=settings.updatesHint}" Style="{StaticResource Secondary}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="Updates" Grid.Column="1" OnContent="{local:T Key=state.on}" OffContent="{local:T Key=state.off}" MinWidth="0" Toggled="Setting_Toggled" AutomationProperties.Name="{local:T Key=settings.updates}" />
+                        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="6">
+                            <Button x:Name="CheckNow" Content="{local:T Key=settings.checkNow}" Click="CheckNow_Click" />
+                            <TextBlock x:Name="UpdateStatus" Style="{StaticResource Secondary}" AutomationProperties.LiveSetting="Polite" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Card}">
                     <!-- As wide as the longest language name needs. -->
                     <local:Pair FarEnd="True">
                         <TextBlock Text="{local:T Key=settings.language}" VerticalAlignment="Center" />

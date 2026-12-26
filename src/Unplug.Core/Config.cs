@@ -47,6 +47,8 @@ public sealed class Settings
 {
     public bool RestoreWindows { get; set; } = true;
     public bool KeepOffAfterSleep { get; set; } = true;
+    /// <summary>Whether the window asks GitHub for a newer version when it opens.</summary>
+    public bool CheckForUpdates { get; set; } = true;
     /// <summary>A language tag such as "tr-TR". Empty follows Windows.</summary>
     public string Language { get; set; } = "";
 }

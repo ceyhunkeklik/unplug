@@ -1,6 +1,7 @@
 <Window x:Class="Unplug.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Unplug.App"
         Title="Unplug">
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -42,11 +43,24 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <ProgressBar x:Name="Working" IsIndeterminate="True" Visibility="Collapsed" />
                 <InfoBar x:Name="Problem" Grid.Row="1" Margin="36,16,36,0" MaxWidth="928" Severity="Error" />
-                <Frame x:Name="Pages" Grid.Row="2" />
+                <!-- The text comes from ShowUpdate. -->
+                <InfoBar x:Name="UpdateBar" Grid.Row="2" Margin="36,16,36,0" MaxWidth="928" Severity="Informational">
+                    <InfoBar.Content>
+                        <StackPanel Spacing="8" Padding="0,0,0,12">
+                            <ProgressBar x:Name="Downloading" IsIndeterminate="True" />
+                            <local:Pair>
+                                <Button x:Name="Install" Style="{ThemeResource AccentButtonStyle}" Click="Install_Click" />
+                                <HyperlinkButton x:Name="Notes" />
+                            </local:Pair>
+                        </StackPanel>
+                    </InfoBar.Content>
+                </InfoBar>
+                <Frame x:Name="Pages" Grid.Row="3" />
             </Grid>
         </NavigationView>
     </Grid>

@@ -15,7 +15,9 @@ public sealed partial class SettingsPage : StatePage
     public SettingsPage()
     {
         InitializeComponent();
-        About.Text = $"Unplug {typeof(App).Assembly.GetName().Version?.ToString(3)}";
+        About.Text = $"Unplug {Updater.CurrentVersion}";
+        Loaded += (_, _) => { App.Updater.Changed += ShowUpdate; ShowUpdate(); };
+        Unloaded += (_, _) => App.Updater.Changed -= ShowUpdate;
         var windows = Loc.Match("");
         Languages.Items.Add(new ComboBoxItem { Tag = "", Content = Loc.T("settings.followWindows", s_languages.Find(l => l.Tag == windows).Name) });
         foreach (var (tag, name) in s_languages) Languages.Items.Add(new ComboBoxItem { Tag = tag, Content = name });
@@ -33,9 +35,19 @@ public sealed partial class SettingsPage : StatePage
         using (var run = Registry.CurrentUser.OpenSubKey(RunKey)) Startup.IsOn = run?.GetValue(RunName) is not null;
         KeepWindows.IsOn = s.Settings.RestoreWindows;
         KeepOff.IsOn = s.Settings.KeepOffAfterSleep;
+        Updates.IsOn = s.Settings.CheckForUpdates;
         Languages.SelectedItem = Languages.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == s.Settings.Language) ?? Languages.Items[0];
         _updating = false;
     }
+
+    void ShowUpdate()
+    {
+        CheckNow.IsEnabled = !App.Updater.Busy;
+        UpdateStatus.Text = App.Updater.Status;
+        UpdateStatus.Visibility = UpdateStatus.Text == "" ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    async void CheckNow_Click(object sender, RoutedEventArgs e) => await App.Updater.CheckAsync();
 
     void Startup_Toggled(object sender, RoutedEventArgs e)
     {
@@ -52,6 +64,6 @@ public sealed partial class SettingsPage : StatePage
     {
         if (_updating) return;
         var language = (string)((ComboBoxItem)Languages.SelectedItem).Tag;
-        Send(new Command { Cmd = Cmd.SetSettings, Settings = new Settings { RestoreWindows = KeepWindows.IsOn, KeepOffAfterSleep = KeepOff.IsOn, Language = language } });
+        Send(new Command { Cmd = Cmd.SetSettings, Settings = new Settings { RestoreWindows = KeepWindows.IsOn, KeepOffAfterSleep = KeepOff.IsOn, CheckForUpdates = Updates.IsOn, Language = language } });
     }
 }

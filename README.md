@@ -31,6 +31,8 @@ https://github.com/user-attachments/assets/4ef4f3aa-1e37-4f6e-9967-bffcf1ef310c
 - **Technical information:** connection, signal, color, HDR and supported modes of all monitors side by side.
 - **43 languages,** including Arabic and Hebrew with a mirrored layout. Changing the language applies at once.
 - **Light and dark themes** that follow Windows.
+- **Updates with your approval:** Unplug tells you when there is a new version. An installed copy can download, verify
+  and start the installer for you; a portable copy links to the download.
 
 | Default shortcut | What it does |
 | --- | --- |
@@ -52,7 +54,8 @@ A black screen with no way back is the worst thing a tool like this can do. Thes
   back on.
 - **Nothing is written to Windows' permanent display settings.**
 - **Closing Unplug turns every monitor back on first.**
-- **No telemetry and no network connections** ([privacy](PRIVACY.md)). No administrator rights to use it.
+- **No telemetry.** The only network connection is an update check with GitHub when the window opens, which you can
+  turn off ([privacy](PRIVACY.md)). No administrator rights to use it.
 
 If you ever cannot see anything, press `Ctrl+Alt+Shift+0`, or `Win+P` to use Windows' own menu.
 

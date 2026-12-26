@@ -46,6 +46,7 @@ static unsafe class Native
     [DllImport("user32.dll")] public static extern nint LoadImageW(nint instance, nint name, uint type, int cx, int cy, uint flags);
     [DllImport("shell32.dll")] public static extern int Shell_NotifyIconW(uint message, NotifyIconData* data);
     [DllImport("kernel32.dll")] public static extern nint GetModuleHandleW(char* name);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern int RegisterApplicationRestart(string? arguments, uint flags);
 
     // Undocumented, but the only way to get a dark native menu. Harmless if a future Windows drops it.
     [DllImport("uxtheme.dll", EntryPoint = "#135")] static extern int SetPreferredAppMode(int mode);

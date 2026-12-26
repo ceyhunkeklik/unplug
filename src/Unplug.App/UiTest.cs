@@ -10,6 +10,7 @@ namespace Unplug.App;
 /// Never part of a normal build. The window runs the real controller by itself, on the real monitors' data, but every
 /// change is only simulated: nothing reaches Windows, the tray process or the user's settings.
 /// DM_TEST_DIR: folder for settings. DM_TEST_THEME: dark or light. DM_TEST_TEXT: text size factor. DM_TEST_KEYS: "mods,key" to press.
+/// DM_TEST_UPDATE: version of the release GitHub seems to have. No request leaves the PC.
 /// </summary>
 static class UiTest
 {
@@ -49,6 +50,18 @@ static class UiTest
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) Visit(VisualTreeHelper.GetChild(o, i));
         }
         Visit(root);
+    }
+
+    public sealed class FakeGitHub : HttpMessageHandler
+    {
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken stop)
+        {
+            await Task.Delay(300, stop);
+            if (request.RequestUri != UpdateChecker.LatestRelease) { await Task.Delay(4000, stop); return new(System.Net.HttpStatusCode.ServiceUnavailable); }
+            if (Env("UPDATE") is not { Length: > 0 } version) return new(System.Net.HttpStatusCode.NotFound);
+            var assets = string.Join(',', new[] { "x64", "arm64" }.Select(a => $$"""{"name":"Unplug-{{version}}-win-{{a}}-setup.msi","browser_download_url":"https://github.com/x","digest":"sha256:{{new string('0', 64)}}"}"""));
+            return new(System.Net.HttpStatusCode.OK) { Content = new StringContent($$"""{"tag_name":"v{{version}}","html_url":"https://github.com/ceyhunkeklik/unplug/releases","assets":[{{assets}}]}""") };
+        }
     }
 
     sealed class NoGuard : IGuard { public void Cancel() { } public void Dispose() { } }

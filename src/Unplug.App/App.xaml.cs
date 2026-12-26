@@ -14,6 +14,7 @@ public partial class App : Application
     static bool s_isFirst;
 
     public static Client Client { get; private set; } = null!;
+    public static Updater Updater { get; } = new();
 
     public App()
     {

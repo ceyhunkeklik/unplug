@@ -25,7 +25,11 @@ The first public release.
   process turns the monitors back on if a change does not finish. Closing Unplug turns every monitor on first.
 - **43 languages,** with a mirrored layout for Arabic and Hebrew, and light and dark themes that follow Windows.
 - **Downloads:** self-contained portable zips and Windows Installer packages for x64 and arm64.
-- **Privacy:** no telemetry and no network connections.
+- **Update check** (Settings, on by default): when the window opens, Unplug asks GitHub whether a newer version exists
+  and, if so, shows a bar at the top. An installed copy downloads the new installer, checks it against the SHA-256 hash
+  GitHub lists, and starts it; Windows asks for approval. A portable copy links to the release page. Nothing is
+  downloaded until you choose to. **Check now** in Settings checks on demand. Pre-releases are not offered.
+- **Privacy:** no telemetry. The only network connection is the optional update check, which you can turn off.
 
 [Unreleased]: https://github.com/ceyhunkeklik/unplug/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/ceyhunkeklik/unplug/releases/tag/v1.0.0

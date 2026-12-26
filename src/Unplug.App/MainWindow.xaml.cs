@@ -11,6 +11,7 @@ namespace Unplug.App;
 public sealed partial class MainWindow : Window
 {
     string? _dismissed;
+    AppUpdate? _dismissedUpdate;
 
     [DllImport("user32.dll")] static extern uint GetDpiForWindow(nint window);
     [DllImport("user32.dll")] static extern nint GetWindowLongPtrW(nint window, int index);
@@ -39,7 +40,9 @@ public sealed partial class MainWindow : Window
 
         Problem.Closed += (_, _) => _dismissed = App.Client.State.Error;
         App.Client.Changed += Update;
-        App.Client.LanguageChanged += () => { ShowLanguage(); Open(new SuppressNavigationTransitionInfo(), languageChanged: true); };
+        UpdateBar.Closed += (_, _) => _dismissedUpdate = App.Updater.Update;
+        App.Updater.Changed += ShowUpdate;
+        App.Client.LanguageChanged += () => { ShowLanguage(); ShowUpdate(); Open(new SuppressNavigationTransitionInfo(), languageChanged: true); };
         ShowLanguage();
         Nav.SelectedItem = Nav.MenuItems[0];
     }
@@ -81,6 +84,7 @@ public sealed partial class MainWindow : Window
     void Update()
     {
         var (state, connected) = (App.Client.State, App.Client.Connected);
+        if (connected) App.Updater.CheckAtStart(state.Settings.CheckForUpdates);
         Working.Visibility = state.Busy || !connected ? Visibility.Visible : Visibility.Collapsed;
         if (state.Error is null) _dismissed = null;
         var problem = connected ? state.Error : Loc.T("connecting");
@@ -88,6 +92,30 @@ public sealed partial class MainWindow : Window
         Problem.IsClosable = connected;
         Problem.Message = problem ?? "";
         Problem.IsOpen = problem is not null && problem != _dismissed;
+    }
+
+    void ShowUpdate()
+    {
+        var u = App.Updater;
+        if (u.Update is { } update)
+        {
+            UpdateBar.Title = Loc.T("update.title");
+            UpdateBar.Message = u.Status;
+            Downloading.Visibility = u.Downloading ? Visibility.Visible : Visibility.Collapsed;
+            AutomationProperties.SetName(Downloading, u.Status);
+            Install.Content = Loc.T("update.install");
+            Install.Visibility = u.CanInstall ? Visibility.Visible : Visibility.Collapsed;
+            Install.IsEnabled = !u.Busy;
+            Notes.Content = Loc.T("update.notes");
+            Notes.NavigateUri = update.ReleasePage;
+        }
+        // Every check makes a new object, so "Check now" shows a closed bar again.
+        UpdateBar.IsOpen = u.Update is not null && !ReferenceEquals(u.Update, _dismissedUpdate);
+    }
+
+    async void Install_Click(object sender, RoutedEventArgs e)
+    {
+        if (await App.Updater.InstallAsync()) Close();
     }
 
     void Nav_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args) => Open(new EntranceNavigationTransitionInfo());

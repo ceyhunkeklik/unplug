@@ -40,6 +40,6 @@ jobs:
         shell: pwsh
         run: ./installer/New-Package.ps1 -Platform ${{ matrix.platform }}
 
-      - name: Install, start and uninstall
+      - name: Install, start, update and uninstall
         shell: pwsh
         run: ./installer/Test-Package.ps1 -Platform ${{ matrix.platform }}

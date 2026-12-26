@@ -2,9 +2,20 @@
 
 _Last updated: 2026-12-26_
 
-Unplug does not collect, send or share any data. It makes no network connections: no telemetry, no analytics, no
-crash reports, no update check. It has no accounts and shows no ads. The links in Settings open in your
-browser, and only when you click them.
+Unplug does not collect any data about you. It sends no telemetry, analytics or crash reports, has no accounts and
+shows no ads. The links in Settings open in your browser, and only when you click them.
+
+## Update check
+
+The only network connection Unplug makes on its own is the update check. When its window opens, Unplug asks GitHub's
+public API (`api.github.com/repos/ceyhunkeklik/unplug/releases/latest`) whether a newer version exists. Like any web
+request, this tells GitHub your IP address and that Unplug, with its version number, is asking. Nothing else is sent.
+GitHub's own [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
+applies to that request.
+
+If a newer version exists, Unplug says so. It downloads the installer from GitHub only when you choose **Download and
+install**, checks that the file matches the SHA-256 hash GitHub lists for it, and starts it. You can turn the check off
+in Settings, under **Check for updates**. **Check now** still checks once when you ask.
 
 ## What Unplug keeps on your PC
 
