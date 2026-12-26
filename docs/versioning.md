@@ -15,6 +15,8 @@ Unplug uses [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - Asset names use the full version:
   - `Unplug-1.0.0-rc.1-win-x64-portable.zip`
   - `Unplug-1.0.0-rc.1-win-x64-setup.msi`
+- The Microsoft Store package takes only final versions, with a zero as the fourth number: `1.0.0` becomes `1.0.0.0`.
+  See [store.md](store.md).
 
 ## Windows Installer version
 

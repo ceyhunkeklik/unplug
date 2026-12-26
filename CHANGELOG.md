@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Microsoft Store package** (MSIX) for x64 and arm64. The Store updates that copy, so it has no update check, and
+  **Start with Windows** uses a Windows startup task. Everything else is the same.
+
 ## [1.0.0] - 2026-12-26
 
 The first public release.

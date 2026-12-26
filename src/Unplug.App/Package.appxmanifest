@@ -10,10 +10,10 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap desktop rescap">
 
-  <Identity Name="49092CeyhunKEKLK.Unplug-MonitorManager" Publisher="CN=3C8FC390-6755-447A-9BA2-8270846A596C" Version="1.0.0.0" />
+  <Identity Name="49092CeyhunKEKLK.Unplug-DisplayManager" Publisher="CN=3C8FC390-6755-447A-9BA2-8270846A596C" Version="1.0.0.0" />
 
   <Properties>
-    <DisplayName>Unplug - Monitor Manager</DisplayName>
+    <DisplayName>Unplug - Display Manager</DisplayName>
     <PublisherDisplayName>Ceyhun Keklik</PublisherDisplayName>
     <Logo>Assets\Package\StoreLogo.png</Logo>
   </Properties>
@@ -72,7 +72,7 @@
   <Applications>
     <Application Id="Unplug" Executable="Unplug.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Unplug - Monitor Manager"
+        DisplayName="Unplug - Display Manager"
         Description="Turn off the monitors you don't need, and get them back exactly as they were."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Package\Square150x150Logo.png"
@@ -80,7 +80,7 @@
       <Extensions>
         <!-- "Start with Windows" in Settings. A package cannot add itself to the registry's Run key. -->
         <desktop:Extension Category="windows.startupTask" Executable="Unplug.Tray.exe" EntryPoint="Windows.FullTrustApplication">
-          <desktop:StartupTask TaskId="UnplugTray" Enabled="false" DisplayName="Unplug - Monitor Manager" />
+          <desktop:StartupTask TaskId="UnplugTray" Enabled="false" DisplayName="Unplug - Display Manager" />
         </desktop:Extension>
       </Extensions>
     </Application>
