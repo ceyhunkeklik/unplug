@@ -37,7 +37,7 @@
                         <ToggleSwitch x:Name="KeepOff" Grid.Column="1" OnContent="{local:T Key=state.on}" OffContent="{local:T Key=state.off}" MinWidth="0" Toggled="Setting_Toggled" AutomationProperties.Name="{local:T Key=settings.keepOff}" />
                     </Grid>
                 </Border>
-                <Border Style="{StaticResource Card}">
+                <Border x:Name="UpdatesCard" Style="{StaticResource Card}">
                     <Grid ColumnSpacing="16" RowSpacing="8">
                         <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
