@@ -6,6 +6,7 @@
 #>
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot)
+# Quote every -p: argument: a function would split it at the colon.
 function Invoke-DotNet { & dotnet @args; if ($LASTEXITCODE -ne 0) { throw "dotnet $($args[0]) failed ($LASTEXITCODE)" } }
 
 $version = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version
@@ -26,9 +27,9 @@ try {
     foreach ($platform in 'x64', 'ARM64') {
         $rid = "win-$($platform.ToLowerInvariant())"
         Invoke-DotNet publish src/Unplug.Tray -c Release -r $rid -o "$work/tray-$rid"
-        Invoke-DotNet build src/Unplug.App -c Release --no-incremental "-p:Platform=$platform" -p:WindowsPackageType=MSIX `
-            "-p:TrayDir=$work/tray-$rid/" -p:GenerateAppxPackageOnBuild=true -p:AppxPackageSigningEnabled=false `
-            -p:AppxBundle=Never -p:AppxSymbolPackageEnabled=false "-p:AppxPackageDir=$work/$rid/"
+        Invoke-DotNet build src/Unplug.App -c Release --no-incremental "-p:Platform=$platform" "-p:WindowsPackageType=MSIX" `
+            "-p:TrayDir=$work/tray-$rid/" "-p:GenerateAppxPackageOnBuild=true" "-p:AppxPackageSigningEnabled=false" `
+            "-p:AppxBundle=Never" "-p:AppxSymbolPackageEnabled=false" "-p:AppxPackageDir=$work/$rid/"
         $built = Get-ChildItem "$work/$rid" -Recurse -Filter Unplug*.msix | Select-Object -First 1
         if (-not $built) { throw "No package was built for $platform" }
         Copy-Item $built.FullName "$work/bundle/Unplug-$version-$rid.msix"
